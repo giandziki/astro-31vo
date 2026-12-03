@@ -6,8 +6,8 @@ import { BookOpen } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import 'katex/dist/katex.min.css';
 import { InlineMath } from 'react-katex';
-
-type Lang = "id" | "en" | "ja";
+import { normalizeLanguage, pickLang } from "@/lib/pickLang";
+import type { Language } from "@/contexts/LanguageContext";
 
 interface SubItem {
   label: string;
@@ -21,7 +21,7 @@ interface Question {
   type: string;
 }
 
-export const QUESTIONS_BY_LANG: Record<Lang, Question[]> = {
+export const QUESTIONS_BY_LANG: Record<Language, Question[]> = {
   id: [
     {
       number: 1,
@@ -151,13 +151,52 @@ export const QUESTIONS_BY_LANG: Record<Lang, Question[]> = {
       type: "essay",
     },
   ],
+  "ms-MY": [
+    { number: 1, content: "Hitung operasi darab berikut!", subItems: [
+      { label: "a.", math: "7 \\times (-9)" }, { label: "b.", math: "-6 \\times (-11)" }, { label: "c.", math: "-4 \\times 0 \\times (-25)" },
+    ], type: "essay" },
+    { number: 2, content: "Tentukan nombor yang menggantikan huruf berikut supaya menjadi persamaan matematik yang benar!", subItems: [
+      { label: "a.", math: "p \\times (-7) = -63" }, { label: "b.", math: "q \\times (-12) = 96" }, { label: "c.", math: "20 \\times (-4) \\times r = 160" }, { label: "d.", math: "-6 \\times 15 \\times s = 270" },
+    ], type: "essay" },
+    { number: 3, content: "Hitung hasil operasi nombor bercampur berikut!", subItems: [
+      { label: "a.", math: "-7 \\times (-25 + 14)" }, { label: "b.", math: "[-15 - (-40)] \\times (-12)" }, { label: "c.", math: "[18 \\times (-6)] + [-22 \\times (-5)]" },
+    ], type: "essay" },
+    { number: 4, content: "Suhu di dalam peti sejuk daging ialah -6°C. Semasa bekalan elektrik terputus, suhu di dalam peti sejuk meningkat 2°C setiap 5 minit. Tentukan suhu akhir jika bekalan elektrik terputus selama 30 minit!", type: "essay" },
+    { number: 5, content: "Dalam ujian akademik yang terdiri daripada 40 soalan, peserta mendapat 4 markah bagi setiap jawapan betul, -2 bagi setiap jawapan salah, dan -1 bagi setiap soalan kosong. Jika peserta menjawab 31 soalan dengan betul dan meninggalkan 3 soalan tanpa jawapan, berapakah jumlah markahnya?", type: "essay" },
+  ],
+  "zh-CN": [
+    { number: 1, content: "计算以下乘法！", subItems: [
+      { label: "a.", math: "7 \\times (-9)" }, { label: "b.", math: "-6 \\times (-11)" }, { label: "c.", math: "-4 \\times 0 \\times (-25)" },
+    ], type: "essay" },
+    { number: 2, content: "找出可以替换下列字母的数，使等式成立！", subItems: [
+      { label: "a.", math: "p \\times (-7) = -63" }, { label: "b.", math: "q \\times (-12) = 96" }, { label: "c.", math: "20 \\times (-4) \\times r = 160" }, { label: "d.", math: "-6 \\times 15 \\times s = 270" },
+    ], type: "essay" },
+    { number: 3, content: "计算以下混合运算的结果！", subItems: [
+      { label: "a.", math: "-7 \\times (-25 + 14)" }, { label: "b.", math: "[-15 - (-40)] \\times (-12)" }, { label: "c.", math: "[18 \\times (-6)] + [-22 \\times (-5)]" },
+    ], type: "essay" },
+    { number: 4, content: "肉类冰箱内的温度是-6°C。停电时，冰箱内的温度每5分钟上升2°C。如果停电持续30分钟，求冰箱内的最终温度！", type: "essay" },
+    { number: 5, content: "在一场由40道题组成的学业能力测试中，答对一题得4分，答错一题得-2分，未作答一题得-1分。如果一名考生答对31题且有3题未作答，他的最终总分是多少？", type: "essay" },
+  ],
+  ru: [
+    { number: 1, content: "Вычислите следующие произведения!", subItems: [
+      { label: "a.", math: "7 \\times (-9)" }, { label: "b.", math: "-6 \\times (-11)" }, { label: "c.", math: "-4 \\times 0 \\times (-25)" },
+    ], type: "essay" },
+    { number: 2, content: "Найдите числа, заменяющие буквы, чтобы получились верные равенства!", subItems: [
+      { label: "a.", math: "p \\times (-7) = -63" }, { label: "b.", math: "q \\times (-12) = 96" }, { label: "c.", math: "20 \\times (-4) \\times r = 160" }, { label: "d.", math: "-6 \\times 15 \\times s = 270" },
+    ], type: "essay" },
+    { number: 3, content: "Вычислите результат следующих смешанных операций!", subItems: [
+      { label: "a.", math: "-7 \\times (-25 + 14)" }, { label: "b.", math: "[-15 - (-40)] \\times (-12)" }, { label: "c.", math: "[18 \\times (-6)] + [-22 \\times (-5)]" },
+    ], type: "essay" },
+    { number: 4, content: "Температура в холодильнике для мяса составляет -6°C. Во время отключения электроэнергии температура повышается на 2°C каждые 5 минут. Найдите конечную температуру, если отключение длится 30 минут!", type: "essay" },
+    { number: 5, content: "В тесте на академические способности из 40 вопросов участник получает 4 балла за правильный ответ, -2 балла за неправильный ответ и -1 балл за пропущенный вопрос. Если участник правильно ответил на 31 вопрос и оставил 3 вопроса без ответа, каков его итоговый балл?", type: "essay" },
+  ],
 };
 
 const PerkalianPage = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const lang = (["id", "en", "ja"].includes(i18n.language) ? i18n.language : "en") as Lang;
-  const questions = QUESTIONS_BY_LANG[lang];
+  const language = normalizeLanguage(i18n.resolvedLanguage) ?? "id";
+  const questions = pickLang(QUESTIONS_BY_LANG, language);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">

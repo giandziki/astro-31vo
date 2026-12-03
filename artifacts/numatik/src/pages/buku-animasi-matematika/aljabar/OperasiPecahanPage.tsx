@@ -4,16 +4,16 @@ import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { BookOpen, ChevronUp, Lightbulb, Calculator, Target } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 
-const translations = {
-  id: {
+const id = {
     title: "MENYEDERHANAKAN PECAHAN ALJABAR",
     subtitle: "Kelas 7 · Aljabar · Materi Matematika",
     back: "Kembali ke Aljabar",
+    and: "dan",
 
     introTitle: "Pecahan Aljabar: Prinsipnya Sama dengan Pecahan Biasa",
     introPara: "Pecahan aljabar adalah pecahan yang pembilang atau penyebutnya (atau keduanya) memuat bentuk aljabar. Contoh:",
@@ -53,11 +53,15 @@ const translations = {
     ex3Q: "Hitunglah:",
     ex3S1: "Kedua penyebut berbeda, KPK-nya adalah",
     ex3S2: "Gabungkan pembilang:",
-  },
-  en: {
+};
+
+type T = typeof id;
+
+const en: T = {
     title: "SIMPLIFYING ALGEBRAIC FRACTIONS",
     subtitle: "Grade 7 · Algebra · Math Animation Book",
     back: "Back to Algebra",
+    and: "and",
 
     introTitle: "Algebraic Fractions: Same Principle as Ordinary Fractions",
     introPara: "An algebraic fraction is a fraction where the numerator or denominator (or both) contains an algebraic expression. Examples:",
@@ -97,11 +101,13 @@ const translations = {
     ex3Q: "Calculate:",
     ex3S1: "The two denominators are different; the LCM is",
     ex3S2: "Combine the numerators:",
-  },
-  ja: {
+};
+
+const ja: T = {
     title: "代数分数の簡略化",
     subtitle: "中学1年 · 代数 · 数学アニメーションブック",
     back: "代数に戻る",
+    and: "かつ",
 
     introTitle: "代数分数：通常の分数と同じ原則",
     introPara: "代数分数とは、分子または分母（またはその両方）に代数式を含む分数のことです。例：",
@@ -141,8 +147,136 @@ const translations = {
     ex3Q: "計算しなさい：",
     ex3S1: "2つの分母が異なるため、最小公倍数は",
     ex3S2: "分子をまとめる：",
-  },
 };
+
+const msMY: T = {
+  title: "MEMUDAHKAN PECAHAN ALGEBRA",
+  subtitle: "Tingkatan 1 · Algebra · Buku Animasi Matematik",
+  back: "Kembali ke Algebra",
+  and: "dan",
+  introTitle: "Pecahan Algebra: Prinsipnya Sama Seperti Pecahan Biasa",
+  introPara: "Pecahan algebra ialah pecahan yang pengangka atau penyebutnya (atau kedua-duanya) mengandungi ungkapan algebra. Contoh:",
+  introBox: "Penting!",
+  introBoxDesc: "Penyebut pecahan algebra",
+  introBoxStrong: "tidak boleh sifar",
+  introBoxEnd: ". Jadi, jika penyebutnya",
+  introBoxEnd2: ", maka",
+  konsepTitle: "Ringkasan Utama: Operasi Pecahan Algebra",
+  op1Title: "1. Memudahkan Pecahan Algebra",
+  op1Desc: "Faktorkan pengangka dan penyebut, kemudian batalkan faktor sepunya:",
+  op2Title: "2. Penambahan dan Penolakan",
+  op2Desc: "Samakan penyebut terlebih dahulu (cari GSTK bagi penyebut):",
+  op3Title: "3. Pendaraban dan Pembahagian",
+  tips: "Petua:",
+  tipsDesc: "Sentiasa faktorkan pengangka dan penyebut sebelum melakukan operasi — selalunya terdapat faktor yang boleh dibatalkan terlebih dahulu!",
+  contohTitle: "Contoh Soalan dan Penyelesaian",
+  easy: "MUDAH",
+  medium: "SEDERHANA",
+  hard: "SUKAR",
+  example: "Contoh",
+  solution: "PENYELESAIAN:",
+  step: "Langkah",
+  result: "Hasil:",
+  syarat: "Syarat:",
+  ex1Q: "Mudahkan:",
+  ex1S: "Faktorkan pengangka dengan faktor sepunya terbesar = 4:",
+  ex2Q: "Mudahkan:",
+  ex2S1: "Faktorkan pengangka:",
+  ex2S2: "Faktorkan penyebut:",
+  ex2S3: "Batalkan faktor sepunya",
+  ex3Q: "Hitung:",
+  ex3S1: "Kedua-dua penyebut berbeza; GSTK-nya ialah",
+  ex3S2: "Gabungkan pengangka:",
+};
+
+const zhCN: T = {
+  title: "化简代数分式",
+  subtitle: "七年级 · 代数 · 数学动画教材",
+  back: "返回代数",
+  and: "且",
+  introTitle: "代数分式：原理与普通分数相同",
+  introPara: "代数分式是分子或分母（或两者）含有代数式的分数。例如：",
+  introBox: "重要！",
+  introBoxDesc: "代数分式的分母",
+  introBoxStrong: "不能为零",
+  introBoxEnd: "。因此，如果分母是",
+  introBoxEnd2: "，那么",
+  konsepTitle: "重点总结：代数分式的运算",
+  op1Title: "1. 化简代数分式",
+  op1Desc: "分解分子和分母，然后约去公因式：",
+  op2Title: "2. 加法与减法",
+  op2Desc: "先通分（求分母的最小公倍数）：",
+  op3Title: "3. 乘法与除法",
+  tips: "提示：",
+  tipsDesc: "进行运算前，先分解分子和分母——通常可以先约去公因式！",
+  contohTitle: "例题与解答",
+  easy: "简单",
+  medium: "中等",
+  hard: "困难",
+  example: "例题",
+  solution: "解答：",
+  step: "步骤",
+  result: "结果：",
+  syarat: "条件：",
+  ex1Q: "化简：",
+  ex1S: "提取分子中的公因数4：",
+  ex2Q: "化简：",
+  ex2S1: "分解分子：",
+  ex2S2: "分解分母：",
+  ex2S3: "约去公因式",
+  ex3Q: "计算：",
+  ex3S1: "两个分母不同；它们的最小公倍数是",
+  ex3S2: "合并分子：",
+};
+
+const ru: T = {
+  title: "СОКРАЩЕНИЕ АЛГЕБРАИЧЕСКИХ ДРОБЕЙ",
+  subtitle: "7 класс · Алгебра · Учебник по математике с анимацией",
+  back: "Назад к алгебре",
+  and: "и",
+  introTitle: "Алгебраические дроби: тот же принцип, что и у обычных дробей",
+  introPara: "Алгебраическая дробь — это дробь, в числителе или знаменателе (или в обоих) которой содержится алгебраическое выражение. Например:",
+  introBox: "Важно!",
+  introBoxDesc: "Знаменатель алгебраической дроби",
+  introBoxStrong: "не может быть равен нулю",
+  introBoxEnd: ". Поэтому, если знаменатель равен",
+  introBoxEnd2: ", то",
+  konsepTitle: "Краткий обзор: действия с алгебраическими дробями",
+  op1Title: "1. Сокращение алгебраической дроби",
+  op1Desc: "Разложите числитель и знаменатель на множители, затем сократите общий множитель:",
+  op2Title: "2. Сложение и вычитание",
+  op2Desc: "Сначала приведите дроби к общему знаменателю (найдите НОК знаменателей):",
+  op3Title: "3. Умножение и деление",
+  tips: "Совет:",
+  tipsDesc: "Перед выполнением действий разложите числитель и знаменатель на множители — часто общий множитель можно сократить заранее!",
+  contohTitle: "Примеры и решения",
+  easy: "ЛЁГКИЙ",
+  medium: "СРЕДНИЙ",
+  hard: "СЛОЖНЫЙ",
+  example: "Пример",
+  solution: "РЕШЕНИЕ:",
+  step: "Шаг",
+  result: "Ответ:",
+  syarat: "Условие:",
+  ex1Q: "Сократите:",
+  ex1S: "Разложите числитель, вынеся общий множитель 4:",
+  ex2Q: "Сократите:",
+  ex2S1: "Разложите числитель на множители:",
+  ex2S2: "Разложите знаменатель на множители:",
+  ex2S3: "Сократите общий множитель",
+  ex3Q: "Вычислите:",
+  ex3S1: "Знаменатели различаются; их НОК равен",
+  ex3S2: "Сложите числители:",
+};
+
+const translations = {
+  id,
+  en,
+  "ms-MY": msMY,
+  ja,
+  "zh-CN": zhCN,
+  ru,
+} satisfies Record<Language, T>;
 
 const OperasiPecahanPage = () => {
   const navigate = useNavigate();
@@ -291,7 +425,7 @@ const OperasiPecahanPage = () => {
                       <div className="bg-slate-900/50 rounded p-3">
                         <BlockMath math="\frac{(m+3)(m-2)}{2m(m+3)} = \frac{m-2}{2m}" />
                       </div>
-                      <p className="text-white/60 text-xs">{t.syarat} <InlineMath math="m \neq 0" /> {language === "ja" ? "かつ" : language === "en" ? "and" : "dan"} <InlineMath math="m \neq -3" /></p>
+                      <p className="text-white/60 text-xs">{t.syarat} <InlineMath math="m \neq 0" /> {t.and} <InlineMath math="m \neq -3" /></p>
                     </div>
                   </div>
                 </div>
@@ -320,7 +454,7 @@ const OperasiPecahanPage = () => {
                         <BlockMath math="= \frac{8x + 1}{(x+2)(x-3)}" />
                       </div>
                       <p className="text-primary font-semibold">{t.result} <InlineMath math="\dfrac{8x+1}{(x+2)(x-3)}" /></p>
-                      <p className="text-white/60 text-xs">{t.syarat} <InlineMath math="x \neq -2" /> {language === "ja" ? "かつ" : language === "en" ? "and" : "dan"} <InlineMath math="x \neq 3" /></p>
+                      <p className="text-white/60 text-xs">{t.syarat} <InlineMath math="x \neq -2" /> {t.and} <InlineMath math="x \neq 3" /></p>
                     </div>
                   </div>
                 </div>

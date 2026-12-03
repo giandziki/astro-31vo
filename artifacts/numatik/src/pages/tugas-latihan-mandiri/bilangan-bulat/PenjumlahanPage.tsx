@@ -1,11 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { normalizeLanguage, pickLang } from "@/lib/pickLang";
+import type { Language } from "@/contexts/LanguageContext";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { BookOpen } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
-
-type Lang = "id" | "en" | "ja";
 
 interface Question {
   number: number;
@@ -14,7 +14,7 @@ interface Question {
   type: string;
 }
 
-export const QUESTIONS_BY_LANG: Record<Lang, Question[]> = {
+export const QUESTIONS_BY_LANG: Record<Language, Question[]> = {
   id: [
     { number: 1, title: "Perubahan Suhu", content: `Pada suatu pagi, suhu di sebuah ruangan pendingin adalah 4°C. Berapa derajat suhu di ruangan tersebut jika mengalami perubahan berikut?\na. Suhu naik 7°C.\nb. Suhu turun 12°C.`, type: "essay" },
     { number: 2, title: "Posisi Ketinggian/Kedalaman", content: `Pasangan bilangan berikut menunjukkan posisi ketinggian suatu tempat atau kedalaman penyelam dari permukaan air laut. Dari tiap-tiap pasangan bilangan berikut, manakah posisi yang lebih tinggi?\na. 15 m dan -25 m\nb. -50 m dan -10 m`, type: "essay" },
@@ -45,13 +45,43 @@ export const QUESTIONS_BY_LANG: Record<Lang, Question[]> = {
     { number: 7, title: "数直線を使った加法", content: `数直線を使って次の加法の結果を求めなさい！\na. 4 + 6\nb. 8 + (−3)\nc. 6 + (−10)\nd. −4 + 7\ne. −8 + 5\nf. −7 + (−2)`, type: "essay" },
     { number: 8, title: "整数の加法", content: `計算機を使わずに次の整数の加法を計算しなさい！\na. 35 + (−15)\nb. 12 + (−21)\nc. −9 + (−15)\nd. 56 + (−24)\ne. −58 + (−64)`, type: "essay" },
   ],
+  "ms-MY": [
+    { number: 1, title: "Perubahan Suhu", content: `Pada suatu pagi, suhu dalam bilik sejuk ialah 4°C. Berapakah suhu bilik itu jika berlaku perubahan berikut?\na. Suhu meningkat 7°C.\nb. Suhu menurun 12°C.`, type: "essay" },
+    { number: 2, title: "Kedudukan Ketinggian/Kedalaman", content: `Pasangan nombor berikut menunjukkan ketinggian sesuatu tempat atau kedalaman penyelam dari permukaan laut. Daripada setiap pasangan berikut, kedudukan yang manakah lebih tinggi?\na. 15 m dan -25 m\nb. -50 m dan -10 m`, type: "essay" },
+    { number: 3, title: "Beza Suhu", content: `Suhu sebuah bilik biasa ialah 25°C. Suhu di dalam peti sejuk beku adalah 33°C lebih rendah daripada suhu bilik. Berapakah suhu semasa di dalam peti sejuk beku?`, type: "essay" },
+    { number: 4, title: "Perbandingan Suhu", content: `Tentukan suhu yang lebih tinggi dalam setiap pasangan berikut!\na. 18°C dan 14°C\nb. 5°C dan 0°C\nc. 0°C dan -7°C\nd. -3°C dan -1°C\ne. -8°C dan 2°C`, type: "essay" },
+    { number: 5, title: "Memasukkan Simbol Ketaksamaan", content: `Masukkan simbol > atau < supaya menjadi ayat matematik yang benar!\na. 52 ... -31\nb. 74 ... -92\nc. -41 ... 55\nd. -95 ... 112\ne. -18 ... -14`, type: "essay" },
+    { number: 6, title: "Mengatur Integer", content: `Susun nombor berikut mengikut tertib menaik (daripada yang terkecil kepada yang terbesar), dan masukkan simbol < supaya menjadi ayat yang benar!\na. 9, 21, 14\nb. -7, 15, 0\nc. 11, -14, 5\nd. -20, -25, 18`, type: "essay" },
+    { number: 7, title: "Penambahan dengan Garis Nombor", content: `Gunakan garis nombor untuk mengira hasil operasi tambah berikut!\na. 4 + 6\nb. 8 + (-3)\nc. 6 + (-10)\nd. -4 + 7\ne. -8 + 5\nf. -7 + (-2)`, type: "essay" },
+    { number: 8, title: "Penambahan Integer", content: `Hitung hasil penambahan integer berikut tanpa menggunakan kalkulator!\na. 35 + (-15)\nb. 12 + (-21)\nc. -9 + (-15)\nd. 56 + (-24)\ne. -58 + (-64)`, type: "essay" },
+  ],
+  "zh-CN": [
+    { number: 1, title: "温度变化", content: `一天早晨，冷藏室的温度是4°C。如果温度发生以下变化，室内温度是多少？\na. 温度上升7°C。\nb. 温度下降12°C。`, type: "essay" },
+    { number: 2, title: "高度/深度位置", content: `以下数对表示某地相对于海平面的高度或潜水员的深度。从每组数对中，哪个位置更高？\na. 15 m 和 -25 m\nb. -50 m 和 -10 m`, type: "essay" },
+    { number: 3, title: "温度差", content: `普通房间的温度为25°C。冷冻室的温度比房间温度低33°C。冷冻室现在的温度是多少？`, type: "essay" },
+    { number: 4, title: "温度比较", content: `判断下列每组温度中哪个更高：\na. 18°C 和 14°C\nb. 5°C 和 0°C\nc. 0°C 和 -7°C\nd. -3°C 和 -1°C\ne. -8°C 和 2°C`, type: "essay" },
+    { number: 5, title: "填写不等号", content: `填入 > 或 <，使其成为正确的数学式！\na. 52 ... -31\nb. 74 ... -92\nc. -41 ... 55\nd. -95 ... 112\ne. -18 ... -14`, type: "essay" },
+    { number: 6, title: "整数排序", content: `将下列整数按从小到大的升序排列，并填入 <，使其成为正确的表达式！\na. 9, 21, 14\nb. -7, 15, 0\nc. 11, -14, 5\nd. -20, -25, 18`, type: "essay" },
+    { number: 7, title: "使用数轴进行加法", content: `使用数轴计算以下加法！\na. 4 + 6\nb. 8 + (-3)\nc. 6 + (-10)\nd. -4 + 7\ne. -8 + 5\nf. -7 + (-2)`, type: "essay" },
+    { number: 8, title: "整数加法", content: `不使用计算器，计算以下整数加法！\na. 35 + (-15)\nb. 12 + (-21)\nc. -9 + (-15)\nd. 56 + (-24)\ne. -58 + (-64)`, type: "essay" },
+  ],
+  ru: [
+    { number: 1, title: "Изменение температуры", content: `Одним утром температура в холодильной комнате была 4°C. Какая температура установится в комнате после следующих изменений?\na. Температура повысилась на 7°C.\nb. Температура понизилась на 12°C.`, type: "essay" },
+    { number: 2, title: "Высота и глубина", content: `Следующие пары чисел показывают высоту места или глубину ныряльщика относительно уровня моря. В каждой паре определите положение, которое выше.\na. 15 м и -25 м\nb. -50 м и -10 м`, type: "essay" },
+    { number: 3, title: "Разность температур", content: `Температура обычной комнаты составляет 25°C. В морозильной камере температура на 33°C ниже температуры комнаты. Какая температура сейчас в морозильной камере?`, type: "essay" },
+    { number: 4, title: "Сравнение температур", content: `Определите, какая температура выше в каждой из следующих пар:\na. 18°C и 14°C\nb. 5°C и 0°C\nc. 0°C и -7°C\nd. -3°C и -1°C\ne. -8°C и 2°C`, type: "essay" },
+    { number: 5, title: "Знаки неравенства", content: `Поставьте знак > или < так, чтобы получилось верное математическое высказывание!\na. 52 ... -31\nb. 74 ... -92\nc. -41 ... 55\nd. -95 ... 112\ne. -18 ... -14`, type: "essay" },
+    { number: 6, title: "Порядок целых чисел", content: `Расположите числа в порядке возрастания (от меньшего к большему) и вставьте знак <!\na. 9, 21, 14\nb. -7, 15, 0\nc. 11, -14, 5\nd. -20, -25, 18`, type: "essay" },
+    { number: 7, title: "Сложение на числовой прямой", content: `Используйте числовую прямую для вычисления следующих сумм!\na. 4 + 6\nb. 8 + (-3)\nc. 6 + (-10)\nd. -4 + 7\ne. -8 + 5\nf. -7 + (-2)`, type: "essay" },
+    { number: 8, title: "Сложение целых чисел", content: `Вычислите следующие суммы целых чисел без калькулятора!\na. 35 + (-15)\nb. 12 + (-21)\nc. -9 + (-15)\nd. 56 + (-24)\ne. -58 + (-64)`, type: "essay" },
+  ],
 };
 
 const PenjumlahanPage = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const lang = (["id", "en", "ja"].includes(i18n.language) ? i18n.language : "en") as Lang;
-  const questions = QUESTIONS_BY_LANG[lang];
+  const language = normalizeLanguage(i18n.resolvedLanguage) ?? "id";
+  const questions = pickLang(QUESTIONS_BY_LANG, language);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">

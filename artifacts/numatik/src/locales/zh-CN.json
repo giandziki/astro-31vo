@@ -592,17 +592,70 @@
   "practice": {
     "title": "自主练习任务",
     "selectTopic": "选择一个主题开始练习",
+    "selectGrade": "选择年级开始练习",
+    "grade7Label": "七年级",
+    "grade8Label": "八年级",
+    "grade9Label": "九年级",
+    "grade7Desc": "初中一年级数学",
+    "grade8Desc": "初中二年级数学",
+    "grade9Desc": "初中三年级数学",
+    "titleGrade7": "自主练习任务 - 七年级",
+    "titleGrade8": "自主练习任务 - 八年级",
+    "titleGrade9": "自主练习任务 - 九年级",
     "openButton": "打开",
+    "backToMenu": "返回菜单",
     "backToPractice": "返回自主练习任务",
+    "backToGrade8": "← 返回所有主题",
+    "backToGrade9": "← 返回所有主题",
+    "backTo": "← 返回",
     "breadcrumb": "自主练习",
     "suffixSoal": "题",
+    "suffixSoalTotal": "题目总数",
+    "suffixSubTopik": "子主题",
+    "multipleChoice": "选择题",
+    "visualFeature": "🖼️ 可视化功能",
+    "keyFormula": "📌 关键公式",
     "enrichmentNote": "📝 拓展说明",
+    "levelGuide": "📖 难度指南",
     "backToGrade7": "← 返回所有主题",
-    "grade7Label": "七年级",
     "bilanganBulat": {
+      "title": "整数",
+      "soalTotal": "共48道题 · UN / TKA / ANBK",
+      "enrichmentNoteDesc": "题目涵盖基础运算和高阶思维题，参考 UN、TKA 和 ANBK 考试范围。每个子主题均包含情境题和数轴示意。",
       "pageSubtitle": "七年级 · 整数 · 自主练习",
       "backTo": "← 返回整数",
+      "subtopics": {
+        "penjumlahan": {
+          "label": "整数加法",
+          "desc": "正整数与负整数的加法、交换律与结合律"
+        },
+        "pengurangan": {
+          "label": "整数减法",
+          "desc": "整数减法、一个数的相反数与数轴"
+        },
+        "perkalian": {
+          "label": "整数乘法",
+          "desc": "整数乘法、符号规则（+×+、+×−、−×−）及其性质"
+        },
+        "pembagian": {
+          "label": "整数除法",
+          "desc": "整数除法、与乘法的关系及符号规则"
+        },
+        "operasiCampuran": {
+          "label": "整数混合运算",
+          "desc": "运算顺序、括号与情境混合运算题"
+        },
+        "kpkFpb": {
+          "label": "最小公倍数和最大公因数",
+          "desc": "因数、倍数、质因数分解、因数树以及最小公倍数和最大公因数的应用"
+        }
+      },
       "pageTitles": {
+        "penjumlahan": "整数加法",
+        "pengurangan": "整数减法",
+        "perkalian": "整数乘法",
+        "pembagian": "整数除法",
+        "operasiCampuran": "整数混合运算",
         "kpkFpb": "最小公倍数和最大公因数"
       }
     },
@@ -2716,7 +2769,65 @@
       }
     },
     "pecahan": {
+      "title": "分数",
+      "soalTotal": "共480道题 · UN / TKA / ANBK",
+      "enrichmentNoteDesc": "题目依据 UN、TKA 和 ANBK 考试范围编写，涵盖分数与小数，从基础概念到高阶思维（HOTS）。",
+      "pageSubtitle": "七年级 · 分数 · 自主练习",
       "backTo": "← 返回分数",
+      "subtopics": {
+        "artiPecahan": {
+          "label": "分数的意义、等值分数与分数比较",
+          "desc": "分数的概念、等值分数以及分数的比较与排序"
+        },
+        "pecahanCampuran": {
+          "label": "带分数与百分数",
+          "desc": "带分数、假分数、百分数和小数之间的转换"
+        },
+        "penjumlahanPecahan": {
+          "label": "分数的加法与减法",
+          "desc": "同分母和异分母分数的加减法及实际应用题"
+        },
+        "perkalianPecahan": {
+          "label": "分数的乘法",
+          "desc": "真分数与带分数的乘法以及交叉约分"
+        },
+        "pembagianPecahan": {
+          "label": "分数的除法",
+          "desc": "分数除法、除数取倒数的概念及实际应用"
+        },
+        "bentukDesimal": {
+          "label": "小数表示",
+          "desc": "小数的概念、数位以及分数与小数之间的转换"
+        },
+        "penjumlahanDesimal": {
+          "label": "小数的加法与减法",
+          "desc": "小数加法与减法以及小数位对齐"
+        },
+        "perkalianDesimal": {
+          "label": "小数的乘法",
+          "desc": "小数乘法以及乘积中小数点位置的确定"
+        },
+        "pembagianDesimal": {
+          "label": "小数的除法",
+          "desc": "小数除法、小数除数与除法规律"
+        },
+        "pembulatanDesimal": {
+          "label": "小数的四舍五入",
+          "desc": "将数值舍入到个位、十位或指定小数位及其规则"
+        }
+      },
+      "pageTitles": {
+        "artiPecahan": "分数的意义、等值分数与分数比较",
+        "pecahanCampuran": "带分数与百分数",
+        "penjumlahanPecahan": "分数的加法与减法",
+        "perkalianPecahan": "分数的乘法",
+        "pembagianPecahan": "分数的除法",
+        "bentukDesimal": "小数表示",
+        "penjumlahanDesimal": "小数的加法与减法",
+        "perkalianDesimal": "小数的乘法",
+        "pembagianDesimal": "小数的除法",
+        "pembulatanDesimal": "小数的四舍五入"
+      },
       "artiSenilai": {
         "pageTitle1": "分数的含义与等值分数",
         "pageTitle2": "及分数比较",

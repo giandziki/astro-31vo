@@ -592,17 +592,70 @@
   "practice": {
     "title": "TUGASAN - LATIHAN KENDIRI",
     "selectTopic": "Pilih topik untuk memulakan latihan",
+    "selectGrade": "Pilih tingkatan untuk memulakan latihan",
+    "grade7Label": "TINGKATAN 1",
+    "grade8Label": "TINGKATAN 2",
+    "grade9Label": "TINGKATAN 3",
+    "grade7Desc": "Matematik Tingkatan 1",
+    "grade8Desc": "Matematik Tingkatan 2",
+    "grade9Desc": "Matematik Tingkatan 3",
+    "titleGrade7": "TUGASAN - LATIHAN KENDIRI - TINGKATAN 1",
+    "titleGrade8": "TUGASAN - LATIHAN KENDIRI - TINGKATAN 2",
+    "titleGrade9": "TUGASAN - LATIHAN KENDIRI - TINGKATAN 3",
     "openButton": "BUKA",
+    "backToMenu": "Kembali ke Menu",
     "backToPractice": "Kembali ke Latihan Kendiri",
+    "backToGrade8": "← Kembali ke semua topik",
+    "backToGrade9": "← Kembali ke semua topik",
+    "backTo": "← Kembali ke",
     "breadcrumb": "Latihan Kendiri",
     "suffixSoal": "Soalan",
+    "suffixSoalTotal": "Jumlah Soalan",
+    "suffixSubTopik": "Subtopik",
+    "multipleChoice": "Pilihan Berganda",
+    "visualFeature": "🖼️ Ciri Visual",
+    "keyFormula": "📌 Rumus Utama",
     "enrichmentNote": "📝 Nota Pengayaan",
+    "levelGuide": "📖 Panduan Tahap Kesukaran",
     "backToGrade7": "← Kembali ke semua topik",
-    "grade7Label": "Tingkatan 1",
     "bilanganBulat": {
+      "title": "NOMBOR BULAT",
+      "soalTotal": "Jumlah 48 Soalan · UN / TKA / ANBK",
+      "enrichmentNoteDesc": "Soalan merangkumi operasi asas hingga soalan aras tinggi berdasarkan format UN, TKA dan ANBK. Setiap subtopik disertakan soalan kontekstual dan visualisasi garis nombor.",
       "pageSubtitle": "Tingkatan 1 · Integer · Latihan Kendiri",
       "backTo": "← Kembali ke Integer",
+      "subtopics": {
+        "penjumlahan": {
+          "label": "PENAMBAHAN NOMBOR BULAT",
+          "desc": "Penambahan nombor bulat positif dan negatif serta sifat komutatif dan asosiatif"
+        },
+        "pengurangan": {
+          "label": "PENOLAKAN NOMBOR BULAT",
+          "desc": "Penolakan nombor bulat, lawan sesuatu nombor dan garis nombor"
+        },
+        "perkalian": {
+          "label": "PENDARABAN NOMBOR BULAT",
+          "desc": "Pendaraban nombor bulat, peraturan tanda (+×+, +×−, −×−) dan sifat-sifatnya"
+        },
+        "pembagian": {
+          "label": "PEMBAHAGIAN NOMBOR BULAT",
+          "desc": "Pembahagian nombor bulat, hubungannya dengan pendaraban dan peraturan tanda"
+        },
+        "operasiCampuran": {
+          "label": "OPERASI ARITMETIK BERGABUNG NOMBOR BULAT",
+          "desc": "Tertib operasi, tanda kurung dan soalan kontekstual operasi bergabung"
+        },
+        "kpkFpb": {
+          "label": "GSTK DAN FSTB",
+          "desc": "Faktor, gandaan, pemfaktoran perdana, pepohon faktor serta aplikasi GSTK dan FSTB"
+        }
+      },
       "pageTitles": {
+        "penjumlahan": "PENAMBAHAN NOMBOR BULAT",
+        "pengurangan": "PENOLAKAN NOMBOR BULAT",
+        "perkalian": "PENDARABAN NOMBOR BULAT",
+        "pembagian": "PEMBAHAGIAN NOMBOR BULAT",
+        "operasiCampuran": "OPERASI ARITMETIK BERGABUNG NOMBOR BULAT",
         "kpkFpb": "GSTK DAN FSTB"
       }
     },
@@ -2716,7 +2769,65 @@
       }
     },
     "pecahan": {
+      "title": "PECAHAN",
+      "soalTotal": "Jumlah 480 Soalan · UN / TKA / ANBK",
+      "enrichmentNoteDesc": "Soalan disediakan berdasarkan format UN, TKA dan ANBK, meliputi pecahan dan perpuluhan daripada konsep asas hingga kemahiran berfikir aras tinggi (HOTS).",
+      "pageSubtitle": "Tingkatan 1 · Pecahan · Latihan Kendiri",
       "backTo": "← Kembali ke Pecahan",
+      "subtopics": {
+        "artiPecahan": {
+          "label": "MAKSUD PECAHAN, PECAHAN SETARA DAN PERBANDINGAN PECAHAN",
+          "desc": "Konsep pecahan, pecahan setara, membandingkan dan menyusun pecahan"
+        },
+        "pecahanCampuran": {
+          "label": "NOMBOR BERCAMPUR DAN PERATUS",
+          "desc": "Penukaran nombor bercampur, pecahan tak wajar, peratus dan perpuluhan"
+        },
+        "penjumlahanPecahan": {
+          "label": "PENAMBAHAN DAN PENOLAKAN PECAHAN",
+          "desc": "Penambahan dan penolakan pecahan dengan penyebut sama atau berbeza serta soalan kontekstual"
+        },
+        "perkalianPecahan": {
+          "label": "PENDARABAN PECAHAN",
+          "desc": "Pendaraban pecahan wajar dan nombor bercampur serta pemudahan silang"
+        },
+        "pembagianPecahan": {
+          "label": "PEMBAHAGIAN PECAHAN",
+          "desc": "Pembahagian pecahan, konsep songsangan pembahagi dan aplikasi dalam kehidupan"
+        },
+        "bentukDesimal": {
+          "label": "BENTUK PERPULUHAN",
+          "desc": "Konsep perpuluhan, nilai tempat serta penukaran pecahan kepada perpuluhan dan sebaliknya"
+        },
+        "penjumlahanDesimal": {
+          "label": "PENAMBAHAN DAN PENOLAKAN PERPULUHAN",
+          "desc": "Penambahan nombor perpuluhan dan menyelaraskan nilai tempat"
+        },
+        "perkalianDesimal": {
+          "label": "PENDARABAN PERPULUHAN",
+          "desc": "Pendaraban perpuluhan dan penentuan kedudukan titik perpuluhan pada hasil darab"
+        },
+        "pembagianDesimal": {
+          "label": "PEMBAHAGIAN PERPULUHAN",
+          "desc": "Pembahagian nombor perpuluhan, pembahagi perpuluhan dan pola pembahagian"
+        },
+        "pembulatanDesimal": {
+          "label": "PEMBUNDARAN PERPULUHAN",
+          "desc": "Pembundaran kepada unit, puluh dan tempat perpuluhan tertentu serta peraturan pembundaran"
+        }
+      },
+      "pageTitles": {
+        "artiPecahan": "MAKSUD PECAHAN, PECAHAN SETARA DAN PERBANDINGAN PECAHAN",
+        "pecahanCampuran": "NOMBOR BERCAMPUR DAN PERATUS",
+        "penjumlahanPecahan": "PENAMBAHAN DAN PENOLAKAN PECAHAN",
+        "perkalianPecahan": "PENDARABAN PECAHAN",
+        "pembagianPecahan": "PEMBAHAGIAN PECAHAN",
+        "bentukDesimal": "BENTUK PERPULUHAN",
+        "penjumlahanDesimal": "PENAMBAHAN DAN PENOLAKAN PERPULUHAN",
+        "perkalianDesimal": "PENDARABAN PERPULUHAN",
+        "pembagianDesimal": "PEMBAHAGIAN PERPULUHAN",
+        "pembulatanDesimal": "PEMBUNDARAN PERPULUHAN"
+      },
       "artiSenilai": {
         "pageTitle1": "PENGERTIAN PECAHAN DAN PECAHAN SETARA",
         "pageTitle2": "SERTA PERBANDINGAN PECAHAN",

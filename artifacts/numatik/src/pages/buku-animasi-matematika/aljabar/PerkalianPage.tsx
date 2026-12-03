@@ -4,16 +4,16 @@ import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { BookOpen, ChevronUp, Lightbulb, Calculator, Target } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 
-const translations = {
-  id: {
+const id = {
     title: "PERKALIAN BENTUK ALJABAR",
     subtitle: "Kelas 7 · Aljabar · Materi Matematika",
     back: "Kembali ke Aljabar",
+    commutativeProperty: "Sifat komutatif:",
 
     introTitle: "Mengalikan Bentuk Aljabar: Bayangkan Persegi Panjang!",
     introPara: "Perkalian aljabar bisa dipahami lewat konsep luas persegi panjang. Jika panjangnya",
@@ -57,11 +57,15 @@ const translations = {
     ex3S2: "Distribusikan suku kedua",
     ex3S3: "Jumlahkan dan sederhanakan:",
     ex3Note: "(ini adalah selisih dua kubik!)",
-  },
-  en: {
+};
+
+type T = typeof id;
+
+const en: T = {
     title: "MULTIPLICATION OF ALGEBRAIC EXPRESSIONS",
     subtitle: "Grade 7 · Algebra · Math Animation Book",
     back: "Back to Algebra",
+    commutativeProperty: "Commutative property:",
 
     introTitle: "Multiplying Algebraic Expressions: Picture a Rectangle!",
     introPara: "Algebraic multiplication can be understood through the concept of rectangle area. If the length is",
@@ -105,11 +109,13 @@ const translations = {
     ex3S2: "Distribute the second term",
     ex3S3: "Add and simplify:",
     ex3Note: "(this is a difference of two cubes!)",
-  },
-  ja: {
+};
+
+const ja: T = {
     title: "代数式の乗法",
     subtitle: "中学1年 · 代数 · 数学アニメーションブック",
     back: "代数に戻る",
+    commutativeProperty: "交換法則：",
 
     introTitle: "代数式の乗法：長方形をイメージしよう！",
     introPara: "代数式の乗法は、長方形の面積の概念で理解できます。縦の長さが",
@@ -153,8 +159,148 @@ const translations = {
     ex3S2: "第2項を分配する",
     ex3S3: "足し合わせて簡略化する：",
     ex3Note: "（これは二つの立方数の差！）",
-  },
 };
+
+const msMY: T = {
+  title: "PENDARABAN UNGKAPAN ALGEBRA",
+  subtitle: "Tingkatan 1 · Algebra · Buku Animasi Matematik",
+  back: "Kembali ke Algebra",
+  commutativeProperty: "Hukum tukar tertib:",
+  introTitle: "Mendarab Ungkapan Algebra: Bayangkan Sebuah Segi Empat Tepat!",
+  introPara: "Pendaraban algebra boleh difahami melalui konsep luas segi empat tepat. Jika panjangnya",
+  introPara2: "dan lebarnya",
+  introPara3: "maka luasnya ialah",
+  introPara4: "Luas ini boleh dikembangkan menjadi",
+  introBox: "Proses menukar bentuk hasil darab kepada bentuk hasil tambah disebut",
+  introBoxStrong: "mengembangkan",
+  introBoxEnd: "Caranya menggunakan",
+  introBoxEnd2: "hukum taburan",
+  konsepTitle: "Ringkasan Utama: Jenis-Jenis Pendaraban",
+  jenis1Title: "1. Pendaraban Sebutan Tunggal",
+  jenis1Desc: "Darabkan pekali dengan pekali dan gunakan hukum indeks bagi pemboleh ubah yang sama:",
+  jenis2Title: "2. Sebutan Tunggal × Dua atau Tiga Sebutan",
+  jenis2Desc: "Gunakan hukum taburan — darabkan setiap sebutan di dalam kurungan:",
+  jenis3Title: "3. Dua Sebutan × Dua Sebutan",
+  jenis3Desc: "Darabkan setiap sebutan di sebelah kiri dengan setiap sebutan di sebelah kanan (FOIL):",
+  foilTips: "Petua FOIL:",
+  foilDesc: "First (pertama × pertama), Outer (luar × luar), Inner (dalam × dalam), Last (akhir × akhir).",
+  contohTitle: "Contoh Soalan dan Penyelesaian",
+  easy: "MUDAH",
+  medium: "SEDERHANA",
+  hard: "SUKAR",
+  example: "Contoh",
+  solution: "PENYELESAIAN:",
+  step: "Langkah",
+  result: "Hasil:",
+  ex1Q: "Kembangkan:",
+  ex1S: "Darabkan",
+  ex1S2: "dengan setiap sebutan di dalam kurungan:",
+  ex2Q: "Kembangkan:",
+  ex2S: "Gunakan hukum taburan —",
+  ex2S2: "dikembangkan:",
+  ex3Q: "Kembangkan dan mudahkan:",
+  ex3S1: "Kembangkan sebutan pertama",
+  ex3S2: "Kembangkan sebutan kedua",
+  ex3S3: "Tambah dan mudahkan:",
+  ex3Note: "(ini ialah beza dua kuasa tiga!)",
+};
+
+const zhCN: T = {
+  title: "代数式的乘法",
+  subtitle: "七年级 · 代数 · 数学动画教材",
+  back: "返回代数",
+  commutativeProperty: "乘法交换律：",
+  introTitle: "代数式乘法：想象一个长方形！",
+  introPara: "可以通过长方形的面积来理解代数乘法。如果长是",
+  introPara2: "，宽是",
+  introPara3: "，那么面积是",
+  introPara4: "这个面积可以展开为",
+  introBox: "将乘积形式转化为和的形式称为",
+  introBoxStrong: "展开",
+  introBoxEnd: "这一过程使用",
+  introBoxEnd2: "分配律",
+  konsepTitle: "重点总结：乘法的类型",
+  jenis1Title: "1. 单项式乘法",
+  jenis1Desc: "系数与系数相乘，同底数幂使用指数运算规则：",
+  jenis2Title: "2. 单项式 × 二项式或三项式",
+  jenis2Desc: "使用分配律，将单项式乘以括号内的每一项：",
+  jenis3Title: "3. 二项式 × 二项式",
+  jenis3Desc: "左边的每一项分别乘以右边的每一项（FOIL）：",
+  foilTips: "FOIL提示：",
+  foilDesc: "First（首项×首项）、Outer（外项×外项）、Inner（内项×内项）、Last（末项×末项）。",
+  contohTitle: "例题与解答",
+  easy: "简单",
+  medium: "中等",
+  hard: "困难",
+  example: "例题",
+  solution: "解答：",
+  step: "步骤",
+  result: "结果：",
+  ex1Q: "展开：",
+  ex1S: "将",
+  ex1S2: "乘以括号内的每一项：",
+  ex2Q: "展开：",
+  ex2S: "使用分配律，将",
+  ex2S2: "展开：",
+  ex3Q: "展开并化简：",
+  ex3S1: "分配第一项",
+  ex3S2: "分配第二项",
+  ex3S3: "合并并化简：",
+  ex3Note: "（这是两个立方数之差！）",
+};
+
+const ru: T = {
+  title: "УМНОЖЕНИЕ АЛГЕБРАИЧЕСКИХ ВЫРАЖЕНИЙ",
+  subtitle: "7 класс · Алгебра · Учебник по математике с анимацией",
+  back: "Назад к алгебре",
+  commutativeProperty: "Переместительное свойство:",
+  introTitle: "Умножение алгебраических выражений: представьте прямоугольник!",
+  introPara: "Умножение алгебраических выражений можно понять с помощью площади прямоугольника. Если его длина",
+  introPara2: "а ширина",
+  introPara3: "то площадь равна",
+  introPara4: "Эту площадь можно разложить в виде",
+  introBox: "Преобразование произведения в сумму называется",
+  introBoxStrong: "раскрытием скобок",
+  introBoxEnd: "Для этого используется",
+  introBoxEnd2: "распределительное свойство",
+  konsepTitle: "Краткий обзор: виды умножения",
+  jenis1Title: "1. Умножение одночленов",
+  jenis1Desc: "Перемножьте коэффициенты и примените правила степеней для одинаковых переменных:",
+  jenis2Title: "2. Одночлен × двучлен или трёхчлен",
+  jenis2Desc: "Примените распределительное свойство — умножьте на каждый член в скобках:",
+  jenis3Title: "3. Двучлен × двучлен",
+  jenis3Desc: "Умножьте каждый член слева на каждый член справа (FOIL):",
+  foilTips: "Подсказка FOIL:",
+  foilDesc: "First (первые), Outer (внешние), Inner (внутренние), Last (последние): перемножьте соответствующие пары.",
+  contohTitle: "Примеры и решения",
+  easy: "ЛЁГКИЙ",
+  medium: "СРЕДНИЙ",
+  hard: "СЛОЖНЫЙ",
+  example: "Пример",
+  solution: "РЕШЕНИЕ:",
+  step: "Шаг",
+  result: "Ответ:",
+  ex1Q: "Раскройте скобки:",
+  ex1S: "Умножьте",
+  ex1S2: "на каждый член в скобках:",
+  ex2Q: "Раскройте скобки:",
+  ex2S: "Примените распределительное свойство — раскройте",
+  ex2S2: ":",
+  ex3Q: "Раскройте скобки и упростите:",
+  ex3S1: "Умножьте первый член",
+  ex3S2: "Умножьте второй член",
+  ex3S3: "Сложите и упростите:",
+  ex3Note: "(это разность кубов!)",
+};
+
+const translations = {
+  id,
+  en,
+  "ms-MY": msMY,
+  ja,
+  "zh-CN": zhCN,
+  ru,
+} satisfies Record<Language, T>;
 
 const PerkalianAljabarPage = () => {
   const navigate = useNavigate();
@@ -168,13 +314,6 @@ const PerkalianAljabarPage = () => {
       prev.includes(section) ? prev.filter((s) => s !== section) : [...prev, section]
     );
   };
-
-  const commutativeMath =
-    language === "en"
-      ? "a \\times b = ab \\quad \\text{(commutative property)}"
-      : language === "ja"
-      ? "a \\times b = ab \\quad \\text{（交換法則）}"
-      : "a \\times b = ab \\quad \\text{(sifat komutatif)}";
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">
@@ -230,7 +369,8 @@ const PerkalianAljabarPage = () => {
                   <p className="font-body text-sm font-semibold text-green-300 mb-2">{t.jenis1Title}</p>
                   <p className="font-body text-sm text-white/80 mb-2">{t.jenis1Desc}</p>
                   <div className="bg-slate-900/50 rounded p-3">
-                    <BlockMath math={commutativeMath} />
+                    <p className="font-body text-sm text-white/70">{t.commutativeProperty}</p>
+                    <BlockMath math="a \times b = ab" />
                     <BlockMath math="3m \times (-4m^2n) \times 2np = 24m^3n^2p" />
                   </div>
                 </div>

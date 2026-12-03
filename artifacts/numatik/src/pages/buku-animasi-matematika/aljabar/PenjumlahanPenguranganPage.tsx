@@ -4,13 +4,12 @@ import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { BookOpen, ChevronUp, Lightbulb, Calculator, Target } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 
-const translations = {
-  id: {
+const id = {
     title: "PENJUMLAHAN DAN PENGURANGAN BENTUK ALJABAR",
     subtitle: "Kelas 7 · Aljabar · Materi Matematika",
     back: "Kembali ke Aljabar",
@@ -51,17 +50,18 @@ const translations = {
     ex2S2: "Kelompokkan suku sejenis:",
     ex2S3: "Sederhanakan:",
 
-    ex3Q: "Kurangkan",
-    ex3Q2: "dari",
-    ex3Q3: "kemudian sederhanakan hasilnya!",
-    ex3S1a: "Ingat, \u201c",
-    ex3S1b: "dikurangkan dari",
-    ex3S1c: "\u201d artinya",
+    ex3Q: "Hitung dan sederhanakan ungkapan berikut:",
+    ex3S1a: "Diketahui ",
+    ex3S1b: "dan",
+    ex3S1c: ", maka",
     ex3S2: "Jabarkan dengan sifat distributif:",
     ex3S3: "Kelompokkan dan sederhanakan:",
     ex3Final: "Hasil akhir:",
-  },
-  en: {
+};
+
+type T = typeof id;
+
+const en: T = {
     title: "ADDITION AND SUBTRACTION OF ALGEBRAIC EXPRESSIONS",
     subtitle: "Grade 7 · Algebra · Math Animation Book",
     back: "Back to Algebra",
@@ -102,17 +102,16 @@ const translations = {
     ex2S2: "Group like terms:",
     ex2S3: "Simplify:",
 
-    ex3Q: "Subtract",
-    ex3Q2: "from",
-    ex3Q3: "then simplify the result!",
-    ex3S1a: "Remember, '",
-    ex3S1b: "subtracted from",
-    ex3S1c: "' means",
+    ex3Q: "Evaluate and simplify the following expression:",
+    ex3S1a: "Let ",
+    ex3S1b: "and",
+    ex3S1c: ", so",
     ex3S2: "Expand using the distributive property:",
     ex3S3: "Group and simplify:",
     ex3Final: "Final result:",
-  },
-  ja: {
+};
+
+const ja: T = {
     title: "代数式の加法と減法",
     subtitle: "中学1年 · 代数 · 数学アニメーションブック",
     back: "代数に戻る",
@@ -153,17 +152,155 @@ const translations = {
     ex2S2: "同類項をグループ分けする：",
     ex2S3: "簡略化する：",
 
-    ex3Q: "",
-    ex3Q2: "から",
-    ex3Q3: "を引いて、結果を簡略化しなさい！",
-    ex3S1a: "注意：「",
-    ex3S1b: "から",
-    ex3S1c: "を引く」は",
+    ex3Q: "次の式を計算して簡略化しなさい：",
+    ex3S1a: "ここで",
+    ex3S1b: "、",
+    ex3S1c: "なので、差は",
     ex3S2: "分配法則を使って展開する：",
     ex3S3: "グループ分けして簡略化する：",
     ex3Final: "最終結果：",
-  },
 };
+
+const msMY: T = {
+  title: "PENAMBAHAN DAN PENOLAKAN UNGKAPAN ALGEBRA",
+  subtitle: "Tingkatan 1 · Algebra · Buku Animasi Matematik",
+  back: "Kembali ke Algebra",
+  introTitle: "Peraturan Utama: Hanya Sebutan Serupa Boleh Digabungkan",
+  introPara: "Penambahan atau penolakan ungkapan algebra seperti mengira buah-buahan. Anda boleh menambah epal dengan epal, tetapi tidak boleh terus menambah epal dengan oren!",
+  introBox: "Prinsip utama:",
+  introBoxDesc: "Operasi penambahan dan penolakan hanya boleh dilakukan pada",
+  introBoxStrong: "sebutan-sebutan serupa",
+  introBoxEnd: "— iaitu sebutan yang mempunyai pemboleh ubah dan kuasa yang sama.",
+  konsepTitle: "Ringkasan Utama: Cara Memudahkan",
+  konsepPara: "Untuk memudahkan ungkapan algebra melalui penambahan atau penolakan, ikuti dua langkah berikut:",
+  langkah: "Langkah-langkah:",
+  l1: "Kumpulkan sebutan-sebutan serupa.",
+  l2: "Gunakan hukum taburan untuk menggabungkan pekalinya.",
+  sifatTitle: "Hukum Taburan yang Digunakan:",
+  contohCepat: "Contoh Ringkas:",
+  ingat: "Ingat!",
+  ingatDesc: "Pekali 1 tidak perlu ditulis. Jadi",
+  ingatDesc2: "boleh ditulis sebagai",
+  contohTitle: "Contoh Soalan dan Penyelesaian",
+  easy: "MUDAH",
+  medium: "SEDERHANA",
+  hard: "SUKAR",
+  example: "Contoh",
+  solution: "PENYELESAIAN:",
+  step: "Langkah",
+  result: "Hasil:",
+  ex1Q: "Mudahkan:",
+  ex1S1: "Kumpulkan sebutan serupa:",
+  ex1S2: "Hitung setiap kumpulan:",
+  ex2Q: "Tentukan hasil bagi",
+  ex2S1: "Kembangkan kurungan (tanda + tidak mengubah tanda sebutan):",
+  ex2S2: "Kumpulkan sebutan serupa:",
+  ex2S3: "Permudahkan:",
+  ex3Q: "Hitung dan mudahkan ungkapan berikut:",
+  ex3S1a: "Diberi ",
+  ex3S1b: "dan",
+  ex3S1c: ", maka",
+  ex3S2: "Kembangkan menggunakan hukum taburan:",
+  ex3S3: "Kumpulkan sebutan dan mudahkan:",
+  ex3Final: "Hasil akhir:",
+};
+
+const zhCN: T = {
+  title: "代数式的加法与减法",
+  subtitle: "七年级 · 代数 · 数学动画教材",
+  back: "返回代数",
+  introTitle: "基本规则：只有同类项才能合并",
+  introPara: "代数式的加减就像数水果。苹果可以和苹果相加，但不能直接把苹果和橙子相加！",
+  introBox: "基本原则：",
+  introBoxDesc: "加法和减法只能对",
+  introBoxStrong: "同类项",
+  introBoxEnd: "进行，也就是变量和指数都相同的项。",
+  konsepTitle: "重点总结：化简方法",
+  konsepPara: "通过加法或减法化简代数式时，请按以下两步进行：",
+  langkah: "步骤：",
+  l1: "合并同类项。",
+  l2: "利用分配律合并系数。",
+  sifatTitle: "所用的分配律：",
+  contohCepat: "快速示例：",
+  ingat: "请记住！",
+  ingatDesc: "系数为1时可以省略。因此",
+  ingatDesc2: "可以简写为",
+  contohTitle: "例题与解答",
+  easy: "简单",
+  medium: "中等",
+  hard: "困难",
+  example: "例题",
+  solution: "解答：",
+  step: "步骤",
+  result: "结果：",
+  ex1Q: "化简：",
+  ex1S1: "合并同类项：",
+  ex1S2: "分别计算各组：",
+  ex2Q: "求",
+  ex2S1: "去括号（加号不会改变各项的符号）：",
+  ex2S2: "合并同类项：",
+  ex2S3: "化简：",
+  ex3Q: "计算并化简下列式子：",
+  ex3S1a: "已知",
+  ex3S1b: "且",
+  ex3S1c: "，因此差为",
+  ex3S2: "利用分配律展开：",
+  ex3S3: "合并同类项并化简：",
+  ex3Final: "最终结果：",
+};
+
+const ru: T = {
+  title: "СЛОЖЕНИЕ И ВЫЧИТАНИЕ АЛГЕБРАИЧЕСКИХ ВЫРАЖЕНИЙ",
+  subtitle: "7 класс · Алгебра · Учебник по математике с анимацией",
+  back: "Назад к алгебре",
+  introTitle: "Основное правило: объединять можно только подобные члены",
+  introPara: "Сложение и вычитание алгебраических выражений похоже на подсчёт фруктов. Яблоки можно складывать с яблоками, но нельзя напрямую складывать яблоки с апельсинами!",
+  introBox: "Главный принцип:",
+  introBoxDesc: "Сложение и вычитание можно выполнять только с",
+  introBoxStrong: "подобными членами",
+  introBoxEnd: "— членами с одинаковыми переменными и показателями степени.",
+  konsepTitle: "Краткий обзор: как упростить выражение",
+  konsepPara: "Чтобы упростить алгебраическое выражение сложением или вычитанием, выполните два шага:",
+  langkah: "Шаги:",
+  l1: "Сгруппируйте подобные члены.",
+  l2: "Примените распределительное свойство, чтобы объединить коэффициенты.",
+  sifatTitle: "Используемое распределительное свойство:",
+  contohCepat: "Краткий пример:",
+  ingat: "Помните!",
+  ingatDesc: "Коэффициент 1 можно не записывать. Поэтому",
+  ingatDesc2: "можно записать просто как",
+  contohTitle: "Примеры и решения",
+  easy: "ЛЁГКИЙ",
+  medium: "СРЕДНИЙ",
+  hard: "СЛОЖНЫЙ",
+  example: "Пример",
+  solution: "РЕШЕНИЕ:",
+  step: "Шаг",
+  result: "Ответ:",
+  ex1Q: "Упростите:",
+  ex1S1: "Сгруппируйте подобные члены:",
+  ex1S2: "Вычислите каждую группу:",
+  ex2Q: "Найдите значение выражения",
+  ex2S1: "Раскройте скобки (знак + не меняет знаки членов):",
+  ex2S2: "Сгруппируйте подобные члены:",
+  ex2S3: "Упростите:",
+  ex3Q: "Вычислите и упростите выражение:",
+  ex3S1a: "Пусть ",
+  ex3S1b: "и",
+  ex3S1c: ", тогда разность равна",
+  ex3S2: "Раскройте скобки, используя распределительное свойство:",
+  ex3S3: "Сгруппируйте подобные члены и упростите:",
+  ex3Final: "Итоговый результат:",
+};
+
+const translations = {
+  id,
+  en,
+  "ms-MY": msMY,
+  ja,
+  "zh-CN": zhCN,
+  ru,
+} satisfies Record<Language, T>;
 
 const PenjumlahanPenguranganPage = () => {
   const navigate = useNavigate();
@@ -330,13 +467,13 @@ const PenjumlahanPenguranganPage = () => {
                   </div>
                   <div className="bg-slate-800/50 rounded-lg p-4">
                     <p className="font-body text-sm text-white">
-                      {t.ex3Q} <InlineMath math="-4(2x + 3)" /> {t.ex3Q2} <InlineMath math="-5(x - 2)" />{language === "ja" ? t.ex3Q3 : ", " + t.ex3Q3}
+                      {t.ex3Q} <InlineMath math="-5(x - 2) - [-4(2x + 3)]" />
                     </p>
                   </div>
                   <div className="bg-red-500/5 border border-red-500/20 rounded-lg p-4">
                     <p className="font-body text-xs font-semibold text-red-400 mb-3">{t.solution}</p>
                     <div className="space-y-3 font-body text-sm text-white/80">
-                      <p><strong>{t.step} 1:</strong> {t.ex3S1a}<InlineMath math="A" />{t.ex3S1b} <InlineMath math="B" />{t.ex3S1c} <InlineMath math="B - A" />:</p>
+                      <p><strong>{t.step} 1:</strong> {t.ex3S1a}<InlineMath math="A = -4(2x + 3)" /> {t.ex3S1b} <InlineMath math="B = -5(x - 2)" />{t.ex3S1c} <InlineMath math="B - A" />:</p>
                       <div className="bg-slate-900/50 rounded p-3">
                         <BlockMath math="-5(x-2) - [-4(2x+3)]" />
                       </div>
