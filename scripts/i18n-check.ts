@@ -99,6 +99,11 @@ const pagesRoot = resolve(
 );
 const reportPath = resolve(projectRoot, "docs/i18n-report.md");
 
+if (process.argv.includes("--coverage")) {
+  await import("./i18n-coverage.ts");
+  process.exit(0);
+}
+
 function isLanguage(value: string): value is Language {
   return LANGUAGES.includes(value as Language);
 }
