@@ -378,35 +378,81 @@
         "headline": "QUESTION BANK & SOLUTIONS",
         "subheadline": "Topic: Integers (Junior High School)"
       },
-      "rationalNumbers": { "label": "RATIONAL NUMBERS" },
-      "algebra": { "label": "ALGEBRA" },
+      "rationalNumbers": {
+        "label": "RATIONAL NUMBERS"
+      },
+      "algebra": {
+        "label": "ALGEBRA"
+      },
       "linearEquationsInequalities": {
         "label": "LINEAR EQUATIONS AND INEQUALITIES IN ONE VARIABLE"
       },
-      "ratio": { "label": "RATIO" },
-      "socialArithmetic": { "label": "SOCIAL ARITHMETIC" },
-      "linesAngles": { "label": "LINES AND ANGLES" },
-      "trianglesQuadrilaterals": { "label": "TRIANGLES AND QUADRILATERALS" },
-      "sets": { "label": "SETS" },
-      "numberPatterns": { "label": "NUMBER PATTERNS" },
-      "cartesianCoordinates": { "label": "CARTESIAN COORDINATES" },
-      "relationsFunctions": { "label": "RELATIONS AND FUNCTIONS" },
+      "ratio": {
+        "label": "RATIO"
+      },
+      "socialArithmetic": {
+        "label": "SOCIAL ARITHMETIC"
+      },
+      "linesAngles": {
+        "label": "LINES AND ANGLES"
+      },
+      "trianglesQuadrilaterals": {
+        "label": "TRIANGLES AND QUADRILATERALS"
+      },
+      "sets": {
+        "label": "SETS"
+      },
+      "numberPatterns": {
+        "label": "NUMBER PATTERNS"
+      },
+      "cartesianCoordinates": {
+        "label": "CARTESIAN COORDINATES"
+      },
+      "relationsFunctions": {
+        "label": "RELATIONS AND FUNCTIONS"
+      },
       "linearSystemsTwoVariables": {
         "label": "SYSTEMS OF LINEAR EQUATIONS IN TWO VARIABLES"
       },
-      "straightLineEquations": { "label": "STRAIGHT-LINE EQUATIONS" },
-      "pythagoreanTheorem": { "label": "PYTHAGOREAN THEOREM" },
-      "circle": { "label": "CIRCLE" },
-      "circleTangents": { "label": "TANGENTS TO A CIRCLE (ENRICHMENT)" },
-      "polyhedra": { "label": "POLYHEDRA" },
-      "exponents": { "label": "EXPONENTS" },
-      "similarityCongruence": { "label": "SIMILARITY AND CONGRUENCE" },
-      "geometricTransformations": { "label": "GEOMETRIC TRANSFORMATIONS" },
-      "curvedSurfaceSolids": { "label": "SOLIDS WITH CURVED SURFACES" },
-      "statistics": { "label": "STATISTICS" },
-      "probability": { "label": "PROBABILITY" },
-      "quadraticEquations": { "label": "QUADRATIC EQUATIONS (ENRICHMENT)" },
-      "quadraticFunctions": { "label": "QUADRATIC FUNCTIONS (ENRICHMENT)" }
+      "straightLineEquations": {
+        "label": "STRAIGHT-LINE EQUATIONS"
+      },
+      "pythagoreanTheorem": {
+        "label": "PYTHAGOREAN THEOREM"
+      },
+      "circle": {
+        "label": "CIRCLE"
+      },
+      "circleTangents": {
+        "label": "TANGENTS TO A CIRCLE (ENRICHMENT)"
+      },
+      "polyhedra": {
+        "label": "POLYHEDRA"
+      },
+      "exponents": {
+        "label": "EXPONENTS"
+      },
+      "similarityCongruence": {
+        "label": "SIMILARITY AND CONGRUENCE"
+      },
+      "geometricTransformations": {
+        "label": "GEOMETRIC TRANSFORMATIONS"
+      },
+      "curvedSurfaceSolids": {
+        "label": "SOLIDS WITH CURVED SURFACES"
+      },
+      "statistics": {
+        "label": "STATISTICS"
+      },
+      "probability": {
+        "label": "PROBABILITY"
+      },
+      "quadraticEquations": {
+        "label": "QUADRATIC EQUATIONS (ENRICHMENT)"
+      },
+      "quadraticFunctions": {
+        "label": "QUADRATIC FUNCTIONS (ENRICHMENT)"
+      }
     }
   },
   "formulas": {
@@ -3066,6 +3112,9 @@
         "sectionI": "Part I — Short Answer",
         "instructionI": "Find the unknown angle. Show your complete working!",
         "instructionII": "Solve the following problems showing your complete working",
+        "sectionII": "Part II",
+        "diagramAriaLabel": "Diagram of angle x and angle 37 degrees",
+        "diagramTitle": "Diagram of angle x and angle 37°",
         "backTo": "Back to Lines and Angles",
         "qa": {
           "text": "Two angles lie on a straight line (supplementary). One of the angles is 37°. Find the value of x!"
@@ -3189,6 +3238,23 @@
           "optB": "B. 125°",
           "optC": "C. 115°",
           "optD": "D. 95°"
+        },
+        "diagrams": {
+          "q1b": "Redrawn diagram for question 1 part b: angle y and 127 degrees on a straight line",
+          "q1c": "Redrawn diagram for question 1 part c: angle 140 degrees and z",
+          "q1d": "Redrawn diagram for question 1 part d: angles a, 50 degrees, and 20 degrees",
+          "q1e": "Redrawn diagram for question 1 part e: angle 50 degrees and b",
+          "q1f": "Redrawn diagram for question 1 part f: angle c and 80 degrees on three rays",
+          "q2": "Redrawn diagram for question 2: lines through points B, D, E and rays A, C, F",
+          "q3": "Redrawn diagram for question 3: angle configuration at point A",
+          "q4": "Redrawn diagram for question 4: angle 20 degrees and one half of x plus 15 degrees",
+          "q5": "Redrawn diagram for question 5: angle PQR with two algebraic expressions",
+          "q6": "Redrawn diagram for question 6: angles CBD and ABD",
+          "q8": "Redrawn diagram for question 8: angles x and y on a straight line",
+          "q10": "Redrawn diagram for question 10: three lines and angles 2x and 7x at point O",
+          "q11": "Redrawn diagram for question 11: four angles p, q, r, and s",
+          "q12": "Redrawn diagram for question 12: two intersecting lines with 28 plus a degrees and 77 degrees",
+          "q13": "Redrawn diagram for question 13: two lines intersecting at point E"
         }
       },
       "hubunganDuaGaris": {
@@ -3197,6 +3263,8 @@
         "sectionTitle": "Self-Practice",
         "instruction": "Choose the correct answer.",
         "backTo": "Back to Lines & Angles",
+        "imageAlt1": "Figure 1: relationship of two lines",
+        "imageAlt2": "Figure 2: relationship of two lines",
         "q1": {
           "intro": "Consider the following statements.",
           "itemI": "Points D and E are part of line DE",
@@ -3650,7 +3718,12 @@
         },
         "himpunanBagian": {
           "label": "SUBSETS",
-          "desc": "Subset notation ⊂ and ⊄, finding subsets, number of subsets = 2ⁿ"
+          "desc": "Subset notation ⊂ and ⊄, finding subsets, number of subsets = 2ⁿ",
+          "diagramLabel": "Diagram himpunan bagian",
+          "title": "HIMPUNAN BAGIAN",
+          "grade": "Kelas 7",
+          "topic": "Himpunan",
+          "backBtn": "Kembali ke Himpunan"
         },
         "operasiVennKontekstual": {
           "label": "SET OPERATIONS, VENN DIAGRAM AND CONTEXTUAL PROBLEM SOLVING RELATED TO SETS",
@@ -3841,9 +3914,6 @@
           "midPost": "are <strong>not the empty set</strong> and <strong>not</strong>",
           "end": "itself?"
         },
-        "title": "SUBSETS",
-        "topic": "Sets",
-        "backBtn": "Back to Sets",
         "infoTitle": "Key Concepts: Subsets",
         "infoB1a": "→ every member of",
         "infoB1b": "is also a member of",

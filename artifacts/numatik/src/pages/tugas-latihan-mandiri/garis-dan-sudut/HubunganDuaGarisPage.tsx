@@ -18,7 +18,7 @@ const HubunganDuaGarisPage = () => {
     {
       id: 1,
       image: "/images/GAMBAR_1_HUBUNGAN_2_GARIS.png",
-      imageAlt: "Gambar 1 Hubungan 2 Garis",
+      imageAlt: t(`${p}.imageAlt1`),
       content: (
         <>
           <p className="mb-3">{t(`${p}.q1.intro`)}</p>
@@ -192,7 +192,7 @@ const HubunganDuaGarisPage = () => {
     {
       id: 10,
       image: "/images/GAMBAR_2_HUBUNGAN_2_GARIS.png",
-      imageAlt: "Gambar 2 Hubungan 2 Garis",
+      imageAlt: t(`${p}.imageAlt2`),
       content: (
         <>
           <p className="mb-2">

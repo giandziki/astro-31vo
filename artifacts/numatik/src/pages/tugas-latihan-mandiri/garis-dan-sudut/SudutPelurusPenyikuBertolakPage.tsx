@@ -7,7 +7,7 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { RedrawnAngleDiagram } from "./AngleRedrawSVGs";
 
-function SudutPelurusDiagram({ isDark }: { isDark: boolean }) {
+function SudutPelurusDiagram({ isDark, ariaLabel, title }: { isDark: boolean; ariaLabel: string; title: string }) {
   const colors = isDark
     ? {
         background: "rgba(15, 23, 42, 0.92)",
@@ -32,10 +32,10 @@ function SudutPelurusDiagram({ isDark }: { isDark: boolean }) {
       className="mt-3 w-full max-w-xs block rounded-xl border"
       style={{ background: colors.background, borderColor: colors.border }}
       role="img"
-      aria-label="Diagram sudut x dan sudut 37 derajat"
+      aria-label={ariaLabel}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title>Diagram sudut x dan sudut 37°</title>
+      <title>{title}</title>
 
       <line
         x1="64"
@@ -148,7 +148,11 @@ const SudutPelurusPenyikuBertolakPage = () => {
               <span className="font-semibold text-accent shrink-0">a)</span>
               <div>
                 <p>{t('practice.garisDanSudut.sudutPelurus.qa.text')}</p>
-                <SudutPelurusDiagram isDark={isDark} />
+                <SudutPelurusDiagram
+                  isDark={isDark}
+                  ariaLabel={t('practice.garisDanSudut.sudutPelurus.diagramAriaLabel')}
+                  title={t('practice.garisDanSudut.sudutPelurus.diagramTitle')}
+                />
               </div>
             </div>
 
@@ -201,7 +205,9 @@ const SudutPelurusPenyikuBertolakPage = () => {
 
         {/* Bagian II */}
         <div className="bg-card/80 backdrop-blur border border-border rounded-xl p-6 mb-6 animate-slide-up" style={{ animationDelay: '0.1s' }}>
-          <p className="text-accent text-sm font-bold mb-2 font-display">Bagian II — {t('practice.multipleChoice')}</p>
+          <p className="text-accent text-sm font-bold mb-2 font-display">
+            {t('practice.garisDanSudut.sudutPelurus.sectionII')} — {t('practice.multipleChoice')}
+          </p>
           <p className="text-yellow-400 text-sm mb-6 font-body">
             {t('practice.garisDanSudut.sudutPelurus.instructionII')}
           </p>

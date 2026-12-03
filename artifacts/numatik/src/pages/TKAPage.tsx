@@ -83,7 +83,7 @@ const allTopics: Topic[] = [
 const TKAPage = () => {
   const navigate = useNavigate();
   const { theme } = useTheme();
-  const isWhite = theme === "pastel";
+  const isWhite = theme !== "dark" && theme !== "ocean";
   const [showModul, setShowModul] = useState(() =>
     sessionStorage.getItem("tka_showModul") === "true"
   );
@@ -196,7 +196,7 @@ const TKAPage = () => {
                       }}
                     >
                       <span className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center font-display font-bold text-[9px]"
-                        style={isWhite ? { background: "rgba(0,119,182,0.1)", color: "#1565c0", border: "1px solid rgba(0,119,182,0.2)" } : { background: "rgba(34,211,238,0.1)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.2)" }}>
+                        style={isWhite ? { background: "rgba(30,58,138,0.08)", color: "#1e3a8a", border: "1px solid rgba(30,58,138,0.2)" } : { background: "rgba(34,211,238,0.1)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.2)" }}>
                         {ti + 1}
                       </span>
                       <span className="tka-menu-icon shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-sm"
@@ -351,7 +351,12 @@ const TKAPage = () => {
                 <span className="font-display text-sm font-bold text-amber-100 tracking-wide block leading-tight">
                   SOAL DAN PEMBAHASAN TKA MATEMATIKA 2025 - 2026
                 </span>
-                <span className="text-[10px] font-body text-amber-400/70 leading-none">30 Soal · Soal Resmi · Tahun 2025 - 2026</span>
+                <span
+                  className="text-[10px] font-body leading-none"
+                  style={isWhite ? { color: "#1e3a8a" } : { color: "rgba(251,191,36,0.7)" }}
+                >
+                  30 Soal · Soal Resmi · Tahun 2025 - 2026
+                </span>
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">

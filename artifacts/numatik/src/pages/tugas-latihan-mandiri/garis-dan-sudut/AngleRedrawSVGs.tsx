@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 export type RedrawnDiagramKind =
   | "q1b"
@@ -40,16 +41,18 @@ type DiagramColors = {
 };
 
 function SvgFrame({ viewBox, label, colors, children }: SvgFrameProps) {
+  const { t } = useTranslation();
+  const localizedLabel = t(label);
   return (
     <svg
       viewBox={viewBox}
       className="mt-3 w-full max-w-sm block rounded-xl border"
       style={{ background: colors.background, borderColor: colors.border }}
       role="img"
-      aria-label={label}
+      aria-label={localizedLabel}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title>{label}</title>
+      <title>{localizedLabel}</title>
       {children}
     </svg>
   );
@@ -140,7 +143,7 @@ function Point({ cx, cy, colors }: { cx: number; cy: number; colors: DiagramColo
 
 function Q1b({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 500 430" label="Gambar ulang soal 1 bagian b: sudut y dan 127 derajat pada satu garis lurus" colors={colors}>
+    <SvgFrame viewBox="0 0 500 430" label="practice.garisDanSudut.sudutPelurus.diagrams.q1b" colors={colors}>
       <Line x1={80} y1={30} x2={380} y2={414} colors={colors} />
       <Line x1={275} y1={280} x2={350} y2={0} colors={colors} />
       <Point cx={275} cy={280} colors={colors} />
@@ -170,7 +173,7 @@ function Q1b({ colors }: { colors: DiagramColors }) {
 
 function Q1c({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 520 500" label="Gambar ulang soal 1 bagian c: sudut 140 derajat dan z" colors={colors}>
+    <SvgFrame viewBox="0 0 520 500" label="practice.garisDanSudut.sudutPelurus.diagrams.q1c" colors={colors}>
       <Line x1={40} y1={48} x2={475} y2={455} colors={colors} />
       <Line x1={58} y1={455} x2={475} y2={45} colors={colors} />
       <Point cx={258} cy={250} colors={colors} />
@@ -198,7 +201,7 @@ function Q1c({ colors }: { colors: DiagramColors }) {
 
 function Q1d({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 320" label="Gambar ulang soal 1 bagian d: sudut a, 50 derajat, dan 20 derajat" colors={colors}>
+    <SvgFrame viewBox="0 0 600 320" label="practice.garisDanSudut.sudutPelurus.diagrams.q1d" colors={colors}>
       <Line x1={24} y1={268} x2={575} y2={268} colors={colors} />
       <Line x1={220} y1={268} x2={350} y2={28} colors={colors} />
       <Line x1={220} y1={268} x2={552} y2={108} colors={colors} />
@@ -236,7 +239,7 @@ function Q1d({ colors }: { colors: DiagramColors }) {
 
 function Q1e({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 260" label="Gambar ulang soal 1 bagian e: sudut 50 derajat dan b" colors={colors}>
+    <SvgFrame viewBox="0 0 600 260" label="practice.garisDanSudut.sudutPelurus.diagrams.q1e" colors={colors}>
       <Line x1={18} y1={28} x2={580} y2={28} colors={colors} />
       <Line x1={285} y1={28} x2={135} y2={230} colors={colors} />
       <Line x1={285} y1={28} x2={492} y2={230} colors={colors} />
@@ -266,7 +269,7 @@ function Q1e({ colors }: { colors: DiagramColors }) {
 
 function Q1f({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 500 400" label="Gambar ulang soal 1 bagian f: sudut c dan 80 derajat pada tiga sinar" colors={colors}>
+    <SvgFrame viewBox="0 0 500 400" label="practice.garisDanSudut.sudutPelurus.diagrams.q1f" colors={colors}>
       <Line x1={10} y1={15} x2={235} y2={220} colors={colors} />
       <Line x1={235} y1={220} x2={500} y2={390} colors={colors} />
       <Line x1={235} y1={220} x2={455} y2={0} colors={colors} />
@@ -286,7 +289,7 @@ function Q1f({ colors }: { colors: DiagramColors }) {
 
 function Q2({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 350" label="Gambar ulang soal 2: garis melalui titik B, D, E dan sinar A, C, F" colors={colors}>
+    <SvgFrame viewBox="0 0 600 350" label="practice.garisDanSudut.sudutPelurus.diagrams.q2" colors={colors}>
       <Line x1={48} y1={205} x2={555} y2={205} colors={colors} />
       <Line x1={75} y1={350} x2={525} y2={60} colors={colors} />
       <Line x1={105} y1={55} x2={300} y2={205} colors={colors} />
@@ -312,7 +315,7 @@ function Q2({ colors }: { colors: DiagramColors }) {
 
 function Q3({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 370" label="Gambar ulang soal 3: konfigurasi sudut di titik A" colors={colors}>
+    <SvgFrame viewBox="0 0 600 370" label="practice.garisDanSudut.sudutPelurus.diagrams.q3" colors={colors}>
       <Line x1={230} y1={302} x2={558} y2={302} colors={colors} />
       <Line x1={230} y1={302} x2={230} y2={34} colors={colors} />
       <Line x1={230} y1={302} x2={105} y2={80} colors={colors} />
@@ -340,7 +343,7 @@ function Q3({ colors }: { colors: DiagramColors }) {
 
 function Q4({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 380" label="Gambar ulang soal 4: sudut 20 derajat dan setengah x ditambah 15 derajat" colors={colors}>
+    <SvgFrame viewBox="0 0 600 380" label="practice.garisDanSudut.sudutPelurus.diagrams.q4" colors={colors}>
       <Line x1={52} y1={335} x2={565} y2={335} colors={colors} />
       <Line x1={52} y1={335} x2={52} y2={35} colors={colors} />
       <Line x1={52} y1={335} x2={220} y2={60} colors={colors} />
@@ -363,7 +366,7 @@ function Q4({ colors }: { colors: DiagramColors }) {
 
 function Q5({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 360" label="Gambar ulang soal 5: sudut PQR dengan dua bentuk aljabar" colors={colors}>
+    <SvgFrame viewBox="0 0 600 360" label="practice.garisDanSudut.sudutPelurus.diagrams.q5" colors={colors}>
       <Line x1={54} y1={300} x2={560} y2={300} colors={colors} />
       <Line x1={170} y1={300} x2={170} y2={35} colors={colors} />
       <Line x1={170} y1={300} x2={490} y2={72} colors={colors} />
@@ -404,7 +407,7 @@ function Q5({ colors }: { colors: DiagramColors }) {
 
 function Q6({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 300" label="Gambar ulang soal 6: sudut CBD dan ABD" colors={colors}>
+    <SvgFrame viewBox="0 0 600 300" label="practice.garisDanSudut.sudutPelurus.diagrams.q6" colors={colors}>
       <Line x1={40} y1={210} x2={565} y2={210} colors={colors} />
       <Line x1={280} y1={210} x2={440} y2={40} colors={colors} />
       <Point cx={280} cy={210} colors={colors} />
@@ -429,7 +432,7 @@ function Q6({ colors }: { colors: DiagramColors }) {
 
 function Q8({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 230" label="Gambar ulang soal 8: sudut x dan y pada garis lurus" colors={colors}>
+    <SvgFrame viewBox="0 0 600 230" label="practice.garisDanSudut.sudutPelurus.diagrams.q8" colors={colors}>
       <Line x1={18} y1={176} x2={580} y2={176} colors={colors} />
       <Line x1={290} y1={176} x2={165} y2={28} colors={colors} />
       <Point cx={290} cy={176} colors={colors} />
@@ -457,7 +460,7 @@ function Q8({ colors }: { colors: DiagramColors }) {
 
 function Q10({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 350" label="Gambar ulang soal 10: tiga garis dan sudut 2x serta 7x di titik O" colors={colors}>
+    <SvgFrame viewBox="0 0 600 350" label="practice.garisDanSudut.sudutPelurus.diagrams.q10" colors={colors}>
       <Line x1={35} y1={200} x2={570} y2={200} colors={colors} />
       <Line x1={300} y1={330} x2={300} y2={20} colors={colors} />
       <Line x1={45} y1={295} x2={570} y2={95} colors={colors} />
@@ -484,7 +487,7 @@ function Q10({ colors }: { colors: DiagramColors }) {
 
 function Q11({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 280" label="Gambar ulang soal 11: empat sudut p, q, r, dan s" colors={colors}>
+    <SvgFrame viewBox="0 0 600 280" label="practice.garisDanSudut.sudutPelurus.diagrams.q11" colors={colors}>
       <Line x1={30} y1={45} x2={570} y2={235} colors={colors} />
       <Line x1={30} y1={230} x2={570} y2={50} colors={colors} />
       <Point cx={300} cy={140} colors={colors} />
@@ -506,7 +509,7 @@ function Q11({ colors }: { colors: DiagramColors }) {
 
 function Q12({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 360" label="Gambar ulang soal 12: dua garis berpotongan dengan 28 ditambah a derajat dan 77 derajat" colors={colors}>
+    <SvgFrame viewBox="0 0 600 360" label="practice.garisDanSudut.sudutPelurus.diagrams.q12" colors={colors}>
       <Line x1={105} y1={65} x2={510} y2={305} colors={colors} />
       <Line x1={100} y1={310} x2={510} y2={45} colors={colors} />
       <Point cx={302} cy={180} colors={colors} />
@@ -537,7 +540,7 @@ function Q12({ colors }: { colors: DiagramColors }) {
 
 function Q13({ colors }: { colors: DiagramColors }) {
   return (
-    <SvgFrame viewBox="0 0 600 360" label="Gambar ulang soal 13: dua garis berpotongan di titik E" colors={colors}>
+    <SvgFrame viewBox="0 0 600 360" label="practice.garisDanSudut.sudutPelurus.diagrams.q13" colors={colors}>
       <Line x1={105} y1={45} x2={505} y2={315} colors={colors} />
       <Line x1={105} y1={315} x2={505} y2={45} colors={colors} />
       <Point cx={305} cy={180} colors={colors} />

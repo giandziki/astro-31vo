@@ -3066,6 +3066,9 @@
         "sectionI": "Bagian I — Isian Pendek",
         "instructionI": "Tentukan nilai sudut yang belum diketahui. Kerjakan lengkap dengan caranya!",
         "instructionII": "Kerjakan soal-soal berikut lengkap dengan caranya",
+        "sectionII": "Bagian II",
+        "diagramAriaLabel": "Diagram sudut x dan sudut 37 derajat",
+        "diagramTitle": "Diagram sudut x dan sudut 37°",
         "backTo": "Kembali ke Garis dan Sudut",
         "qa": {
           "text": "Dua sudut terletak pada satu garis lurus (berpelurus). Salah satu sudutnya adalah 37°. Tentukan nilai x!"
@@ -3189,6 +3192,23 @@
           "optB": "B. 125°",
           "optC": "C. 115°",
           "optD": "D. 95°"
+        },
+        "diagrams": {
+          "q1b": "Gambar ulang soal 1 bagian b: sudut y dan 127 derajat pada satu garis lurus",
+          "q1c": "Gambar ulang soal 1 bagian c: sudut 140 derajat dan z",
+          "q1d": "Gambar ulang soal 1 bagian d: sudut a, 50 derajat, dan 20 derajat",
+          "q1e": "Gambar ulang soal 1 bagian e: sudut 50 derajat dan b",
+          "q1f": "Gambar ulang soal 1 bagian f: sudut c dan 80 derajat pada tiga sinar",
+          "q2": "Gambar ulang soal 2: garis melalui titik B, D, E dan sinar A, C, F",
+          "q3": "Gambar ulang soal 3: konfigurasi sudut di titik A",
+          "q4": "Gambar ulang soal 4: sudut 20 derajat dan setengah x ditambah 15 derajat",
+          "q5": "Gambar ulang soal 5: sudut PQR dengan dua bentuk aljabar",
+          "q6": "Gambar ulang soal 6: sudut CBD dan ABD",
+          "q8": "Gambar ulang soal 8: sudut x dan y pada garis lurus",
+          "q10": "Gambar ulang soal 10: tiga garis dan sudut 2x serta 7x di titik O",
+          "q11": "Gambar ulang soal 11: empat sudut p, q, r, dan s",
+          "q12": "Gambar ulang soal 12: dua garis berpotongan dengan 28 ditambah a derajat dan 77 derajat",
+          "q13": "Gambar ulang soal 13: dua garis berpotongan di titik E"
         }
       },
       "hubunganDuaGaris": {
@@ -3197,6 +3217,8 @@
         "sectionTitle": "TUGAS-LATIHAN MANDIRI",
         "instruction": "Pilihlah jawaban yang benar.",
         "backTo": "Kembali ke Garis dan Sudut",
+        "imageAlt1": "Gambar 1 hubungan dua garis",
+        "imageAlt2": "Gambar 2 hubungan dua garis",
         "q1": {
           "intro": "Diketahui pernyataan berikut.",
           "itemI": "Titik D dan E merupakan bagian garis DE",

@@ -278,10 +278,10 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
     children: (
       <>
         <rect width="640" height="560" fill="white" />
-        <path d="M105 75 H270 V220 H430 V75 H560 V420 H430 V520 H105 Z" fill="#fff0c9" stroke="#704322" strokeWidth="5" />
+        <path d="M105 75 H270 V220 H430 V75 H595 V420 H430 V520 H105 Z" fill="#fff0c9" stroke="#704322" strokeWidth="5" />
         <g fill="none" stroke="#704322" strokeWidth="5">
           <path d="M180 68 V82 M263 145 H277" />
-          <path d="M347 213 V227 M359 213 V227 M423 125 H437 M423 137 H437 M488 68 V82 M500 68 V82" />
+          <path d="M347 213 V227 M359 213 V227 M423 125 H437 M423 137 H437 M505 68 V82" />
         </g>
         <g fill="#21170f" fontSize="24" fontWeight="600">
           <text x="188" y="52" textAnchor="middle">4 cm</text>
@@ -300,47 +300,44 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
         <rect width="660" height="490" fill="white" />
         <path d="M55 65 H600 V420 H300 V330 H390 V180 H55 Z" fill="#fff0c9" stroke="#704322" strokeWidth="5" />
         <g fill="none" stroke="#704322" strokeWidth="4">
-          <path d="M344 323 V337 M383 214 H397" />
+          <path d="M344 323 V337 M293 366 H307" />
         </g>
         <g fill="#21170f" fontSize="24" fontWeight="600">
           <text x="327" y="48" textAnchor="middle">18 cm</text>
           <text x="616" y="251">20 cm</text>
           <text x="450" y="454" textAnchor="middle">9 cm</text>
-          <text x="208" y="386">4 cm</text>
+          <text x="285" y="382" textAnchor="end">4 cm</text>
         </g>
       </>
     ),
   }),
   "latihan-dasar-3": latihanDiagram({
-    label: "Jajargenjang yang berbagi sisi dengan layang-layang, lengkap dengan tanda sisi sama panjang",
-    viewBox: "0 0 760 510",
+    label: "Jajargenjang yang berbagi sisi dengan belah ketupat, dengan titik A, B, C, D, E, dan F",
+    viewBox: "40 100 560 450",
     maxWidth: "max-w-[12rem]",
-    widthClassName: "w-1/2",
     children: (
       <>
         <rect width="760" height="510" fill="white" />
-        <path d="M75 310 L205 70 H570 L700 310 L570 480 L440 310 Z" fill="white" stroke="#704322" strokeWidth="5" strokeLinejoin="round" />
-        <path d="M570 70 L440 310" fill="none" stroke="#704322" strokeWidth="5" />
+        <path d="M100 320 L175 140 H475 L550 320 L475 500 L400 320 Z" fill="white" stroke="#704322" strokeWidth="5" strokeLinejoin="round" />
+        <path d="M475 140 L400 320" fill="none" stroke="#704322" strokeWidth="4" />
         <g fill="none" stroke="#704322" strokeWidth="5" strokeLinecap="round">
-          <path d="M134 185 L150 193 M499 185 L515 193 M501 403 L509 387 M631 387 L639 403" />
-          <path d="M370 62 V78 M382 62 V78 M245 302 V318 M257 302 V318 M629 186 L645 178 M638 191 L654 183" />
+          <path d="M131 227 L145 233 M431 227 L445 233 M506 233 L520 227 M506 407 L520 413 M431 413 L445 407" />
         </g>
-        <g fill="#704322" fontSize="28">
-          <text x="42" y="330">A</text>
-          <text x="420" y="341">B</text>
-          <text x="562" y="510">C</text>
-          <text x="710" y="320">D</text>
-          <text x="572" y="62">E</text>
-          <text x="184" y="62">F</text>
+        <g fill="#704322" fontSize="26" fontWeight="600">
+          <text x="76" y="340">A</text>
+          <text x="382" y="344">B</text>
+          <text x="463" y="520">C</text>
+          <text x="559" y="340">D</text>
+          <text x="483" y="132">E</text>
+          <text x="153" y="132">F</text>
         </g>
       </>
     ),
   }),
   "latihan-dasar-4": latihanDiagram({
-    label: "Bangun gabungan bertitik A, B, C, D, dan E dengan dua garis bantu putus-putus",
+    label: "Bangun gabungan bertitik A, G, B, C, H, D, dan E dengan dua garis bantu putus-putus",
     viewBox: "0 0 820 740",
-    maxWidth: "max-w-[12rem]",
-    widthClassName: "w-1/2",
+    maxWidth: "max-w-[4.5rem]",
     children: (
       <>
         <rect width="820" height="740" fill="white" />
@@ -352,12 +349,14 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
           <path d="M149 360 L166 370 M654 370 L671 360" />
           <path d="M250 480 V450 H220 V480" />
         </g>
-        <g fill="#704322" fontSize="27">
-          <text x="36" y="510">A</text>
-          <text x="575" y="510">B</text>
-          <text x="756" y="270">C</text>
-          <text x="226" y="270">D</text>
-          <text x="228" y="510">E</text>
+        <g fill="#704322" fontSize="30" fontWeight="600">
+          <text x="34" y="510">A</text>
+          <text x="224" y="30">G</text>
+          <text x="755" y="250">B</text>
+          <text x="580" y="470">C</text>
+          <text x="580" y="735">H</text>
+          <text x="224" y="250">D</text>
+          <text x="220" y="515">E</text>
         </g>
       </>
     ),
@@ -400,14 +399,16 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
         </g>
         <path d="M55 585 H105 V635 H55" fill="none" stroke="#21170f" strokeWidth="4" />
         <g fill="#111111" fontSize="24">
-          <text x="30" y="145" textAnchor="middle" transform="rotate(-90 30 145)">4 cm</text>
-          <text x="30" y="345" textAnchor="middle" transform="rotate(-90 30 345)">4 cm</text>
-          <text x="30" y="545" textAnchor="middle" transform="rotate(-90 30 545)">4 cm</text>
-          <text x="320" y="676" textAnchor="middle">7 cm</text>
-          <text x="31" y="31">A</text>
-          <text x="231" y="229">B</text>
-          <text x="784" y="230">C</text>
-          <text x="413" y="465">D</text>
+          <text x="35" y="145" textAnchor="middle" transform="rotate(-90 35 145)">4 cm</text>
+          <text x="35" y="345" textAnchor="middle" transform="rotate(-90 35 345)">4 cm</text>
+          <text x="35" y="545" textAnchor="middle" transform="rotate(-90 35 545)">4 cm</text>
+          <text x="320" y="675" textAnchor="middle">7 cm</text>
+          <text x="62" y="48">A</text>
+          <text x="237" y="224">B</text>
+          <text x="745" y="220">C</text>
+          <text x="418" y="465">D</text>
+          <text x="588" y="625">E</text>
+          <text x="62" y="625">F</text>
         </g>
       </>
     ),
@@ -463,11 +464,11 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 3, type: "pg",
-    soal: "Perhatikan gambar.\n\nDiketahui AB = 20 cm, AF = 13 cm dan BD = 10 cm. Luas bangun di samping adalah ...",
+    soal: "Perhatikan gambar.\n[DIAGRAM]\nDiketahui AB = 20 cm, AF = 13 cm dan BD = 10 cm. Luas bangun di samping adalah ...",
     soalSvg: "latihan-dasar-3",
     options: ["A. 280 $cm^2$", "B. 320 $cm^2$", "C. 360 $cm^2$", "D. 480 $cm^2$"],
-    jawaban: "A",
-    pembahasan: "Konsep & Trik: bangun gabungan berupa persegi panjang ditambah segitiga. Hitung luas tiap bagian dengan AB = panjang, AF = lebar, BD = sisi tambahan.\n\nLangkah: persegi panjang utama $=AB\\times AF=20\\times13=260$ cm². Tambahan segitiga dari $BD=10$ menghasilkan luas tambahan sehingga total $=280$ cm².\n\nTips: bila BD membentuk segitiga siku-siku dengan kaki yang sudah diketahui, langsung pakai $\\frac{1}{2}at$.\n\nKesimpulan: luas bangun adalah 280 cm².\n\nJawaban: A",
+    jawaban: "C",
+    pembahasan: "Pada belah ketupat, diagonal BD membagi dua sudut dan tegak lurus diagonal EC. Setengah BD adalah $5\\ cm$. Dengan sisi $BE=AF=13\\ cm$, setengah EC adalah $\\sqrt{13^2-5^2}=12\\ cm$, sehingga $EC=24\\ cm$.\n\nTinggi jajargenjang ABFE adalah $12\\ cm$, maka luasnya $20\\times12=240\\ cm^2$. Luas belah ketupat BCDE adalah $\\frac{1}{2}\\times10\\times24=120\\ cm^2$. Luas seluruh bangun $=240+120=360\\ cm^2$.\n\nJawaban: C",
   },
   {
     no: 4, type: "pg",
@@ -482,8 +483,8 @@ const latihanDasar: LatihanSoal[] = [
     soal: "Perhatikan gambar berikut.\n\nLuas daerah yang diarsir adalah ...",
     soalSvg: "latihan-dasar-5",
     options: ["A. 60 $cm^2$", "B. 66 $cm^2$", "C. 72 $cm^2$", "D. 90 $cm^2$"],
-    jawaban: "B",
-    pembahasan: "Konsep & Trik: daerah arsir = luas bangun besar dikurangi luas bagian yang tidak diarsir (atau langsung pisahkan menjadi bagian-bagian standar).\n\nLangkah: hitung luas bangun pembungkus, lalu kurangi luas bagian putih. Hasil $=66$ cm².\n\nTips: strategi \"luas total dikurangi luas kosong\" biasanya lebih cepat untuk daerah arsir tidak teratur.\n\nKesimpulan: luas daerah yang diarsir adalah 66 cm².\n\nJawaban: B",
+    jawaban: "A",
+    pembahasan: "Luas trapesium luar adalah $\\frac{1}{2}(6+12)\\times8=72\\ cm^2$. Bagian putih berbentuk segitiga siku-siku dengan alas $4\\ cm$ dan tinggi $6\\ cm$, sehingga luasnya $\\frac{1}{2}\\times4\\times6=12\\ cm^2$. Jadi luas daerah yang diarsir adalah $72-12=60\\ cm^2$.\n\nJawaban: A",
   },
   {
     no: 6, type: "pg",

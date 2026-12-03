@@ -63,7 +63,7 @@ const allTopics: Topic[] = [
 const TKAModulPemantapanPage = () => {
   const navigate = useNavigate();
   const { theme } = useTheme();
-  const isWhite = theme === "pastel";
+  const isWhite = theme !== "dark" && theme !== "ocean";
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const handleClick = (name: string) => {
@@ -92,7 +92,8 @@ const TKAModulPemantapanPage = () => {
             style={isWhite ? { color: "var(--text-secondary)" } : { color: "#22d3ee", textShadow: "0 0 20px rgba(34,211,238,0.4)" }}>
             Oleh: Irawan Sutiawan, M.Pd
           </p>
-          <p className="text-white/45 text-xs text-center font-body mb-5 max-w-sm">
+          <p className="text-xs text-center font-body mb-5 max-w-sm"
+            style={isWhite ? { color: "#1e3a8a" } : { color: "rgba(255,255,255,0.45)" }}>
             Materi &amp; latihan soal per topik untuk persiapan TKA Matematika SMP
           </p>
 
@@ -103,7 +104,7 @@ const TKAModulPemantapanPage = () => {
               { v: "TKA", l: "Siap Ujian", c: "rgba(34,197,94,0.1)", bc: "rgba(34,197,94,0.3)", tc: "#86efac" },
             ].map(({ v, l, c, bc, tc }) => (
               <div key={l} className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full font-body"
-                style={isWhite ? { background: "var(--bg-secondary)", border: "1px solid var(--border)", color: "var(--text-secondary)" } : { background: c, border: `1px solid ${bc}`, color: tc }}>
+                style={isWhite ? { background: "var(--bg-secondary)", border: "1px solid var(--border)", color: "#1e3a8a" } : { background: c, border: `1px solid ${bc}`, color: tc }}>
                 <span className="text-sm">{v}</span>
                 <span className="opacity-70 font-normal">{l}</span>
               </div>
@@ -162,7 +163,7 @@ const TKAModulPemantapanPage = () => {
                 >
                   {/* Number */}
                   <span className="shrink-0 w-6 h-6 rounded-md flex items-center justify-center font-display font-bold text-[10px]"
-                    style={isWhite ? { background: "rgba(255,255,255,0.22)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.35)" } : { background: "rgba(34,211,238,0.1)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.2)" }}>
+                    style={isWhite ? { background: "rgba(30,58,138,0.08)", color: "#1e3a8a", border: "1px solid rgba(30,58,138,0.2)" } : { background: "rgba(34,211,238,0.1)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.2)" }}>
                     {ti + 1}
                   </span>
 

@@ -399,7 +399,8 @@ const TKASoalAsli2025Page = () => {
             </div>
             <div className={`rounded-lg p-2 flex items-center gap-2 ${isDark ? "bg-white/5" : "bg-gray-50 border border-gray-200"}`}>
               <span className={isDark ? "text-white/40" : "text-gray-500"}>Banyak soal:</span>
-              <span className={`font-bold ml-1 ${isDark ? "text-amber-300" : "text-amber-600"}`}>30 Soal</span>
+              <span className={`font-bold ml-1 ${isDark ? "text-amber-300" : ""}`}
+                style={!isDark ? { color: "#1e3a8a" } : undefined}>30 Soal</span>
             </div>
             <div className={`rounded-lg p-2 flex items-center gap-2 ${isDark ? "bg-amber-500/10 border border-amber-500/30" : "bg-amber-50 border border-amber-300"}`}>
               <span className="text-lg">⏱️</span>
