@@ -2,7 +2,7 @@
 // Proxies chat messages to Groq API using server-side API key.
 // GROQ_API_KEY must be set in Vercel Environment Variables.
 
-function getSystemPrompt(language: string): string {
+export function getSystemPrompt(language: string): string {
   switch (language) {
     case 'en':
       return `[IDENTITY & BRANDING]
